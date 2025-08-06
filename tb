@@ -1,0 +1,14 @@
+module tb_incrementer;
+    reg [3:0] in;
+    wire [3:0] out;
+
+    incrementer uut(in, out);
+
+    initial begin
+        $dumpfile("inc.vcd"); $dumpvars(0, tb_incrementer);
+        in = 4'd0; #10;
+        in = 4'd5; #10;
+        in = 4'd15; #10;
+        $finish;
+    end
+endmodule
